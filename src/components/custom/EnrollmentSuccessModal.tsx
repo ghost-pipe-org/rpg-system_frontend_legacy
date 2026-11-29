@@ -34,8 +34,8 @@ export function EnrollmentSuccessModal({
   const organizerName = isSession
     ? event.master?.name || "Não informado"
     : event.facilitators && event.facilitators.length > 0
-      ? event.facilitators.map((f) => f.user.name).join(", ")
-      : "Não informado";
+    ? event.facilitators.map((f) => f.user.name).join(", ")
+    : "Não informado";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -110,8 +110,8 @@ export function EnrollmentSuccessModal({
                 {event.approvedDate
                   ? formatDateBR(event.approvedDate)
                   : event.createdAt
-                    ? formatDateBR(event.createdAt)
-                    : "Data a definir"}
+                  ? formatDateBR(event.createdAt)
+                  : "Data a definir"}
               </span>
               {event.period && (
                 <Badge variant="outline" className="ml-auto text-xs uppercase font-mono">
