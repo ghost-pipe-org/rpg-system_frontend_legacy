@@ -6,7 +6,6 @@ import { useState, useEffect } from "react";
 import type { Session } from "@/services/sessionServices/session.types";
 import { getAprovedSessions, getApprovedWorkshops } from "@/services/sessionServices/session.services";
 import { Info, Swords, ScrollText, CalendarX, Clock, Ban, AlertCircle } from "lucide-react";
-import { EventBanner } from "@/components/custom/EventBanner";
 
 interface AnimatedCardProps {
   index: number;
@@ -237,8 +236,6 @@ const Sessions = () => {
         <h1 className="text-4xl font-bold mb-8 text-center">
           Eventos Disponíveis
         </h1>
-
-        <EventBanner />
 
         <Tabs defaultValue="sessions" onValueChange={handleTabChange} className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-8">
