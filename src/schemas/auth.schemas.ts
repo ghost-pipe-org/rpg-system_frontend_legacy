@@ -46,20 +46,20 @@ export const registerSchema = z
     path: ["confirmPassword"],
   })
   .superRefine((data, ctx) => {
-    if (data.masterConfirm) {
-      if (!data.registrationNumber || data.registrationNumber.trim() === "") {
-        ctx.addIssue({
-          code: "custom",
-          path: ["registrationNumber"],
-          message: "Número de matrícula é obrigatório para mestres",
-        });
-      } else if (!/^\d{9}$/.test(data.registrationNumber)) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["registrationNumber"],
-          message: "Matrícula deve ter exatamente 9 dígitos numéricos",
-        });
-      }
+    const enrollment = data.registrationNumber?.trim() ?? "";
+
+    if (data.masterConfirm && !enrollment) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["registrationNumber"],
+        message: "Número de matrícula é obrigatório para mestres",
+      });
+    } else if (enrollment && !/^(?:\d{7}|\d{9}|\d{13})$/.test(enrollment)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["registrationNumber"],
+        message: "Matrícula deve possuir 7, 9 ou 13 dígitos numéricos",
+      });
     }
   });
 
