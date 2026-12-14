@@ -53,7 +53,7 @@ export const registerSchema = z
         code: "custom",
         path: ["registrationNumber"],
         message: "Número de matrícula é obrigatório para mestres",
-      });git add 
+      });
     } else if (enrollment && !/^(?:\d{7}|\d{9}|\d{13})$/.test(enrollment)) {
       ctx.addIssue({
         code: "custom",
